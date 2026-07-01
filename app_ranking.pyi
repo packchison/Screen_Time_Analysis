@@ -3,17 +3,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib import rcParams
 
-# ======================================
-# Font
-# ======================================
-
 rcParams["font.family"] = "Yu Gothic"
 rcParams["axes.unicode_minus"] = False
-
-# ======================================
-# Read CSV
-# ======================================
-
 may = pd.read_csv("ScreenAnalyze5.csv")
 jun = pd.read_csv("ScreenAnalyze6.csv")
 
@@ -26,10 +17,6 @@ for df in [may, jun]:
 
 df = pd.concat([may, jun], ignore_index=True)
 
-# ======================================
-# App Columns
-# ======================================
-
 apps = [
     "YouTube",
     "LINE",
@@ -39,13 +26,7 @@ apps = [
 ]
 
 means = df[apps].mean()
-
 means = means.sort_values()
-
-# ======================================
-# Colors
-# ======================================
-
 palette = {
     "YouTube":"#E8453C",
     "LINE":"#06C755",
@@ -53,13 +34,7 @@ palette = {
     "Tiktok":"#010101",
     "Instagram":"#C13584",
 }
-
 colors = [palette[a] for a in means.index]
-
-# ======================================
-# Figure
-# ======================================
-
 fig, ax = plt.subplots(figsize=(10,6))
 
 fig.patch.set_facecolor("#FAFAF8")
@@ -73,10 +48,6 @@ bars = ax.barh(
     height=.6
 )
 
-# ======================================
-# Value Label
-# ======================================
-
 for bar in bars:
 
     width = bar.get_width()
@@ -89,9 +60,6 @@ for bar in bars:
         fontsize=11
     )
 
-# ======================================
-# Average Line
-# ======================================
 
 overall = means.mean()
 
@@ -103,9 +71,6 @@ ax.axvline(
     label=f"Overall Mean ({overall:.2f} h)"
 )
 
-# ======================================
-# Grid
-# ======================================
 
 ax.grid(
     axis="x",
@@ -114,10 +79,6 @@ ax.grid(
 )
 
 ax.set_axisbelow(True)
-
-# ======================================
-# Axis
-# ======================================
 
 ax.set_xlabel(
     "Average Usage Time (hours/day)",
@@ -137,9 +98,6 @@ ax.tick_params(
 ax.spines["top"].set_visible(False)
 ax.spines["right"].set_visible(False)
 
-# ======================================
-# Title
-# ======================================
 
 fig.text(
     .12,

@@ -3,17 +3,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib import rcParams
 
-# ==========================================
-# Font
-# ==========================================
 
 rcParams["font.family"] = "Yu Gothic"
 rcParams["axes.unicode_minus"] = False
-
-# ==========================================
-# Read CSV
-# ==========================================
-
 may = pd.read_csv("ScreenAnalyze5.csv")
 jun = pd.read_csv("ScreenAnalyze6.csv")
 
@@ -26,9 +18,6 @@ for df in (may, jun):
 
 df = pd.concat([may, jun], ignore_index=True)
 
-# ==========================================
-# Columns
-# ==========================================
 
 cols = [
     "X",
@@ -36,7 +25,6 @@ cols = [
     "LINE",
     "Instagram",
     "Tiktok",
-    "BeReal",
     "Game",
     "SNS",
     "Sum"
@@ -44,9 +32,6 @@ cols = [
 
 corr = df[cols].corr()
 
-# ==========================================
-# Figure
-# ==========================================
 
 fig, ax = plt.subplots(figsize=(9,8))
 
@@ -60,9 +45,6 @@ im = ax.imshow(
     vmax=1
 )
 
-# ==========================================
-# Tick
-# ==========================================
 
 ax.set_xticks(np.arange(len(cols)))
 ax.set_yticks(np.arange(len(cols)))
@@ -79,9 +61,6 @@ ax.set_yticklabels(
     fontsize=11
 )
 
-# ==========================================
-# Values
-# ==========================================
 
 for i in range(len(cols)):
     for j in range(len(cols)):
@@ -99,9 +78,6 @@ for i in range(len(cols)):
             weight="bold"
         )
 
-# ==========================================
-# Colorbar
-# ==========================================
 
 cbar = fig.colorbar(
     im,
@@ -114,9 +90,7 @@ cbar.set_label(
     fontsize=11
 )
 
-# ==========================================
-# Grid
-# ==========================================
+
 
 ax.set_xticks(np.arange(-.5,len(cols),1),minor=True)
 ax.set_yticks(np.arange(-.5,len(cols),1),minor=True)
@@ -129,9 +103,6 @@ ax.grid(
 
 ax.tick_params(which="minor",bottom=False,left=False)
 
-# ==========================================
-# Title
-# ==========================================
 
 fig.text(
     .11,

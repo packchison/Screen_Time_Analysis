@@ -4,32 +4,23 @@ import matplotlib.ticker as ticker
 import numpy as np
 from matplotlib import rcParams
 
-# ==========================================
-# Font
-# ==========================================
 
 rcParams["font.family"] = "Yu Gothic"
 rcParams["axes.unicode_minus"] = False
 
-# ==========================================
-# Read CSV
-# ==========================================
 
 may = pd.read_csv("ScreenAnalyze5.csv")
 jun = pd.read_csv("ScreenAnalyze6.csv")
 
 for df in (may, jun):
 
-    # ()内を削除
+    
     df.replace(r"\(.*?\)", "", regex=True, inplace=True)
 
     # 数値化
     for col in df.columns:
         df[col] = pd.to_numeric(df[col], errors="coerce")
 
-# ==========================================
-# Data
-# ==========================================
 
 data = [
     may["Sum"].dropna(),
@@ -54,9 +45,6 @@ colors = [
     "#E15759"
 ]
 
-# ==========================================
-# Figure
-# ==========================================
 
 fig, ax = plt.subplots(figsize=(8,6))
 
@@ -65,9 +53,6 @@ ax.set_facecolor("#F5F5F2")
 
 positions = np.arange(1,3)
 
-# ==========================================
-# Scatter
-# ==========================================
 
 rng = np.random.default_rng(42)
 
@@ -84,9 +69,6 @@ for i, values in enumerate(data):
         zorder=2
     )
 
-# ==========================================
-# Boxplot
-# ==========================================
 
 bp = ax.boxplot(
     data,
@@ -113,9 +95,6 @@ for patch, c in zip(bp["boxes"], colors):
     patch.set_facecolor(c)
     patch.set_alpha(.55)
 
-# ==========================================
-# Mean
-# ==========================================
 
 for i, mean in enumerate(means):
 
@@ -129,10 +108,6 @@ for i, mean in enumerate(means):
         linewidth=2,
         zorder=5
     )
-
-# ==========================================
-# Maximum
-# ==========================================
 
 for i, maximum in enumerate(maximums):
 
@@ -148,9 +123,6 @@ for i, maximum in enumerate(maximums):
         )
     )
 
-# ==========================================
-# Grid
-# ==========================================
 
 ax.yaxis.set_major_locator(
     ticker.MultipleLocator(2)
@@ -174,9 +146,6 @@ ax.grid(
     alpha=.25
 )
 
-# ==========================================
-# Axis
-# ==========================================
 
 ax.set_xticks(positions)
 
@@ -196,9 +165,7 @@ ax.tick_params(axis="y",labelsize=11)
 ax.spines["top"].set_visible(False)
 ax.spines["right"].set_visible(False)
 
-# ==========================================
-# Title
-# ==========================================
+
 
 fig.text(
     .12,

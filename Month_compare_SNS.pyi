@@ -3,16 +3,10 @@ import matplotlib.pyplot as plt
 from matplotlib import rcParams
 import numpy as np
 
-# -------------------------------
-# フォント
-# -------------------------------
-
 rcParams["font.family"] = "Yu Gothic"
 rcParams["axes.unicode_minus"] = False
 
-# -------------------------------
-# 読み込み
-# -------------------------------
+
 
 may = pd.read_csv("ScreenAnalyze5.csv")
 jun = pd.read_csv("ScreenAnalyze6.csv")
@@ -25,10 +19,6 @@ jun = jun.replace(r"\(.*?\)", "", regex=True)
 for df in [may, jun]:
     for col in df.columns:
         df[col] = pd.to_numeric(df[col], errors="ignore")
-
-# -------------------------------
-# 統計量
-# -------------------------------
 
 months = ["May", "June"]
 
@@ -52,9 +42,6 @@ sns_std = [
     jun["SNS"].std()
 ]
 
-# -------------------------------
-# デザイン
-# -------------------------------
 
 bg = "#FAFAF8"
 axes_bg = "#F5F5F2"
@@ -70,9 +57,6 @@ width = 0.36
 color_sum = "#4E79A7"
 color_sns = "#E15759"
 
-# -------------------------------
-# 棒グラフ
-# -------------------------------
 
 bars1 = ax.bar(
     x-width/2,
@@ -94,9 +78,6 @@ bars2 = ax.bar(
     label="SNS"
 )
 
-# -------------------------------
-# 値表示
-# -------------------------------
 
 for bars in [bars1, bars2]:
     for b in bars:
@@ -109,10 +90,6 @@ for bars in [bars1, bars2]:
             ha="center",
             fontsize=11
         )
-
-# -------------------------------
-# 軸
-# -------------------------------
 
 ax.set_xticks(x)
 ax.set_xticklabels(months, fontsize=13)
@@ -128,9 +105,6 @@ ax.grid(
 ax.spines["top"].set_visible(False)
 ax.spines["right"].set_visible(False)
 
-# -------------------------------
-# タイトル
-# -------------------------------
 
 fig.text(
     .12,

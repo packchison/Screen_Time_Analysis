@@ -4,16 +4,10 @@ import matplotlib.ticker as ticker
 import numpy as np
 from matplotlib import rcParams
 
-# ============================================
-# Font
-# ============================================
 
 rcParams["font.family"] = "Yu Gothic"
 rcParams["axes.unicode_minus"] = False
 
-# ============================================
-# Read CSV
-# ============================================
 
 may = pd.read_csv("ScreenAnalyze5.csv")
 jun = pd.read_csv("ScreenAnalyze6.csv")
@@ -27,9 +21,6 @@ for df in [may, jun]:
 
 df = pd.concat([may, jun], ignore_index=True)
 
-# ============================================
-# Weekday Order
-# ============================================
 
 order = [
     "Mon",
@@ -50,9 +41,6 @@ means = [d.mean() for d in data]
 medians = [d.median() for d in data]
 maximums = [d.max() for d in data]
 
-# ============================================
-# Figure
-# ============================================
 
 fig, ax = plt.subplots(figsize=(12,7))
 
@@ -71,10 +59,6 @@ colors = [
 
 positions = np.arange(1,8)
 
-# ============================================
-# Scatter
-# ============================================
-
 rng = np.random.default_rng(42)
 
 for i, values in enumerate(data):
@@ -89,10 +73,6 @@ for i, values in enumerate(data):
         color=colors[i],
         zorder=2
     )
-
-# ============================================
-# Boxplot
-# ============================================
 
 bp = ax.boxplot(
     data,
@@ -120,10 +100,6 @@ for patch, c in zip(bp["boxes"], colors):
     patch.set_facecolor(c)
     patch.set_alpha(.55)
 
-# ============================================
-# Mean
-# ============================================
-
 for i, mean in enumerate(means):
 
     ax.scatter(
@@ -136,10 +112,6 @@ for i, mean in enumerate(means):
         linewidth=2,
         zorder=5
     )
-
-# ============================================
-# Max Annotation
-# ============================================
 
 for i, maximum in enumerate(maximums):
 
@@ -156,10 +128,6 @@ for i, maximum in enumerate(maximums):
             color="#BBBBBB"
         )
     )
-
-# ============================================
-# Axis
-# ============================================
 
 ax.set_xlim(left=0)
 
@@ -202,9 +170,6 @@ ax.grid(
 ax.spines["top"].set_visible(False)
 ax.spines["right"].set_visible(False)
 ax.invert_yaxis()
-# ============================================
-# Title
-# ============================================
 
 fig.text(
     .12,

@@ -3,16 +3,10 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib import rcParams
 
-# ==========================================
-# Font
-# ==========================================
 
 rcParams["font.family"] = "Yu Gothic"
 rcParams["axes.unicode_minus"] = False
 
-# ==========================================
-# Read CSV
-# ==========================================
 
 may = pd.read_csv("ScreenAnalyze5.csv")
 jun = pd.read_csv("ScreenAnalyze6.csv")
@@ -26,9 +20,6 @@ for df in (may, jun):
 
 df = pd.concat([may, jun], ignore_index=True)
 
-# ==========================================
-# Order
-# ==========================================
 
 days = [
     "Mon",
@@ -48,20 +39,12 @@ apps = [
     "Tiktok",
 ]
 
-# ==========================================
-# Mean table
-# ==========================================
-
 heat = (
     df
     .groupby("Day")[apps]
     .mean()
     .reindex(days)
 )
-
-# ==========================================
-# Figure
-# ==========================================
 
 fig, ax = plt.subplots(figsize=(11,6))
 
@@ -73,10 +56,6 @@ im = ax.imshow(
     cmap="YlOrRd",
     aspect="auto"
 )
-
-# ==========================================
-# Tick
-# ==========================================
 
 ax.set_xticks(np.arange(len(apps)))
 ax.set_xticklabels(
@@ -93,9 +72,6 @@ ax.set_yticklabels(
     fontweight="bold"
 )
 
-# ==========================================
-# Value
-# ==========================================
 
 for i in range(len(days)):
     for j in range(len(apps)):
@@ -116,9 +92,6 @@ for i in range(len(days)):
             )
         )
 
-# ==========================================
-# Color Bar
-# ==========================================
 
 cbar = fig.colorbar(
     im,
@@ -130,9 +103,6 @@ cbar.set_label(
     fontsize=11
 )
 
-# ==========================================
-# Title
-# ==========================================
 
 fig.text(
     .12,

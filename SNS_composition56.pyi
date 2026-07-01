@@ -3,16 +3,10 @@ import matplotlib.pyplot as plt
 from matplotlib import rcParams
 import numpy as np
 
-# =====================================
-# Font
-# =====================================
 
 rcParams["font.family"] = "Yu Gothic"
 rcParams["axes.unicode_minus"] = False
 
-# =====================================
-# Read CSV
-# =====================================
 
 may = pd.read_csv("ScreenAnalyze5.csv")
 jun = pd.read_csv("ScreenAnalyze6.csv")
@@ -24,9 +18,6 @@ for df in [may, jun]:
     for col in df.columns:
         df[col] = pd.to_numeric(df[col], errors="coerce")
 
-# =====================================
-# Apps
-# =====================================
 
 apps = [
     "YouTube",
@@ -36,9 +27,6 @@ apps = [
     "Tiktok",
 ]
 
-# =====================================
-# Mean
-# =====================================
 
 may_mean = may[apps].mean()
 jun_mean = jun[apps].mean()
@@ -47,10 +35,6 @@ jun_mean = jun[apps].mean()
 
 may_ratio = may_mean / may_mean.sum() * 100
 jun_ratio = jun_mean / jun_mean.sum() * 100
-
-# =====================================
-# Colors
-# =====================================
 
 colors = {
     "YouTube":"#E8453C",
@@ -61,9 +45,6 @@ colors = {
     "BeReal":"#FFD400"
 }
 
-# =====================================
-# Figure
-# =====================================
 
 fig, ax = plt.subplots(figsize=(8,7))
 
@@ -74,9 +55,6 @@ months = ["May","June"]
 
 bottom = np.zeros(2)
 
-# =====================================
-# Plot
-# =====================================
 
 for app in apps:
 
@@ -96,8 +74,6 @@ for app in apps:
         label=app
     )
 
-    # ラベル
-
     for i, v in enumerate(values):
 
         if v > 4:
@@ -115,9 +91,6 @@ for app in apps:
 
     bottom += values
 
-# =====================================
-# Axis
-# =====================================
 
 ax.set_ylim(0,100)
 
@@ -139,19 +112,12 @@ ax.set_axisbelow(True)
 ax.spines["top"].set_visible(False)
 ax.spines["right"].set_visible(False)
 
-# =====================================
-# Legend
-# =====================================
 
 ax.legend(
     bbox_to_anchor=(1.02,1),
     loc="upper left",
     frameon=False
 )
-
-# =====================================
-# Title
-# =====================================
 
 fig.text(
     .12,

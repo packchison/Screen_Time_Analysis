@@ -3,16 +3,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib import rcParams
 
-# ======================================
-# Font
-# ======================================
 
 rcParams["font.family"] = "Yu Gothic"
 rcParams["axes.unicode_minus"] = False
-
-# ======================================
-# Read CSV
-# ======================================
 
 may = pd.read_csv("ScreenAnalyze5.csv")
 jun = pd.read_csv("ScreenAnalyze6.csv")
@@ -23,9 +16,6 @@ for df in (may, jun):
     for col in df.columns:
         df[col] = pd.to_numeric(df[col], errors="coerce")
 
-# ======================================
-# Apps
-# ======================================
 
 apps = [
     "YouTube",
@@ -38,16 +28,10 @@ apps = [
 may_mean = may[apps].mean()
 jun_mean = jun[apps].mean()
 
-# ======================================
-# Colors
-# ======================================
 
 may_color = "#4E79A7"
 jun_color = "#E15759"
 
-# ======================================
-# Figure
-# ======================================
 
 fig, ax = plt.subplots(figsize=(12,6))
 
@@ -73,9 +57,6 @@ bars2 = ax.bar(
     label="June"
 )
 
-# ======================================
-# Value Labels
-# ======================================
 
 for bars in (bars1, bars2):
 
@@ -91,9 +72,6 @@ for bars in (bars1, bars2):
             fontsize=9
         )
 
-# ======================================
-# Difference Annotation
-# ======================================
 
 for i in range(len(apps)):
 
@@ -112,10 +90,6 @@ for i in range(len(apps)):
         fontweight="bold"
     )
 
-# ======================================
-# Grid
-# ======================================
-
 ax.grid(
     axis="y",
     linestyle="--",
@@ -124,9 +98,6 @@ ax.grid(
 
 ax.set_axisbelow(True)
 
-# ======================================
-# Axis
-# ======================================
 
 ax.set_xticks(x)
 ax.set_xticklabels(
@@ -145,18 +116,12 @@ ax.tick_params(axis="y",labelsize=11)
 ax.spines["top"].set_visible(False)
 ax.spines["right"].set_visible(False)
 
-# ======================================
-# Legend
-# ======================================
 
 ax.legend(
     frameon=False,
     fontsize=11
 )
 
-# ======================================
-# Title
-# ======================================
 
 fig.text(
     .12,

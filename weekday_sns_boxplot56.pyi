@@ -4,33 +4,23 @@ import matplotlib.ticker as ticker
 import numpy as np
 from matplotlib import rcParams
 
-# ============================
-# フォント
-# ============================
-
 rcParams["font.family"] = "Yu Gothic"
 rcParams["axes.unicode_minus"] = False
 
-# ============================
-# CSV読み込み
-# ============================
 
 may = pd.read_csv("ScreenAnalyze5.csv")
 jun = pd.read_csv("ScreenAnalyze6.csv")
 
-# カッコ内削除
+
 for df in [may, jun]:
     df.replace(r"\(.*?\)", "", regex=True, inplace=True)
 
     for col in df.columns:
         df[col] = pd.to_numeric(df[col], errors="ignore")
 
-# 合体
 df = pd.concat([may, jun], ignore_index=True)
 
-# ============================
-# 曜日順
-# ============================
+
 
 order = [
     "Mon",
@@ -42,7 +32,6 @@ order = [
     "Sun"
 ]
 
-# 曜日ごとのSNSデータ
 data = [
     df[df["Day"] == day]["SNS"].dropna()
     for day in order
@@ -58,9 +47,6 @@ maximums = [
     for d in data
 ]
 
-# ============================
-# デザイン
-# ============================
 
 fig, ax = plt.subplots(figsize=(12,7))
 
@@ -79,9 +65,6 @@ colors = [
 
 positions = np.arange(1,8)
 
-# ============================
-# 生データ
-# ============================
 
 rng = np.random.default_rng(42)
 
@@ -102,9 +85,6 @@ for i, d in enumerate(data):
         zorder=2
     )
 
-# ============================
-# 箱ひげ図
-# ============================
 
 bp = ax.boxplot(
     data,
@@ -132,9 +112,6 @@ for patch, c in zip(bp["boxes"], colors):
     patch.set_facecolor(c)
     patch.set_alpha(.55)
 
-# ============================
-# 平均
-# ============================
 
 for i, m in enumerate(means):
 
@@ -148,10 +125,6 @@ for i, m in enumerate(means):
         linewidth=2,
         zorder=5
     )
-
-# ============================
-# 最大値表示
-# ============================
 
 for i, m in enumerate(maximums):
 
@@ -167,10 +140,6 @@ for i, m in enumerate(maximums):
             color="#BBBBBB"
         )
     )
-
-# ============================
-# 軸
-# ============================
 
 ax.set_yticks(positions)
 ax.set_yticklabels(
@@ -209,9 +178,6 @@ ax.grid(
 ax.spines["top"].set_visible(False)
 ax.spines["right"].set_visible(False)
 
-# ============================
-# タイトル
-# ============================
 
 fig.text(
     .12,
